@@ -1,0 +1,6 @@
+{
+  "name": "HBS Pulse — Unified Multi-EHR RCM Command Center",
+  "description": "Enterprise multi-EHR revenue cycle management command center for Local RCM hubs managing US healthcare providers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
