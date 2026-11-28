@@ -135,7 +135,7 @@ export function PriorAuthKanbanView({
 
         {/* Segmented Program Filter */}
         <div
-          className="inline-flex items-center p-1 rounded-lg bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B]"
+          className="inline-flex items-center max-w-full overflow-x-auto p-1 rounded-lg bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B]"
           role="group"
           aria-label="Filter compliance program"
         >
@@ -146,7 +146,7 @@ export function PriorAuthKanbanView({
                 key={prog}
                 type="button"
                 onClick={() => setProgramFilter(prog)}
-                className={`h-7 px-3 rounded-md text-[12px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                className={`h-7 px-2.5 sm:px-3 rounded-md text-[12px] font-medium transition-colors whitespace-nowrap cursor-pointer shrink-0 ${
                   active
                     ? "bg-[#0F766E] text-white"
                     : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
@@ -356,7 +356,7 @@ export function PriorAuthKanbanView({
                         </p>
 
                         {/* <24h Turnaround Badge & Move Controls */}
-                        <div className="pt-2 border-t border-[#E2E8F0]/80 dark:border-[#1E293B] flex items-center justify-between gap-2">
+                        <div className="pt-2 border-t border-[#E2E8F0]/80 dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
                           {isApproved ? (
                             <span className="inline-flex items-center gap-1 text-[11px] font-mono-tabular tabular-nums font-medium text-emerald-700 dark:text-emerald-400">
                               <CheckCircle2 className="h-3.5 w-3.5 text-[#10B981]" />

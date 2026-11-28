@@ -406,7 +406,7 @@ export function TriageQueueView({
       >
         {/* Card 1: Clean Claim Rate */}
         <div className="bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-xl px-3.5 py-2.5">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
             <span className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">
               Clean Claim Rate
             </span>
@@ -436,7 +436,7 @@ export function TriageQueueView({
 
         {/* Card 2: Active Denial Rate */}
         <div className="bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-xl px-3.5 py-2.5">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
             <span className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">
               Active Denial Rate
             </span>
@@ -466,7 +466,7 @@ export function TriageQueueView({
 
         {/* Card 3: At-Risk 48h SLA Claims */}
         <div className="bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-xl px-3.5 py-2.5">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
             <span className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">
               At-Risk 48h SLA Claims
             </span>
@@ -501,7 +501,7 @@ export function TriageQueueView({
 
         {/* Card 4: Recovered A/R (MTD) */}
         <div className="bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-xl px-3.5 py-2.5">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
             <span className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">
               Recovered A/R (MTD)
             </span>

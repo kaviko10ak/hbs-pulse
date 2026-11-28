@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   BookOpen,
+  Menu,
   Moon,
   Plus,
   RefreshCw,
@@ -21,6 +22,7 @@ interface TopHeaderProps {
   onOpenAboutModal: () => void;
   isDarkMode: boolean;
   onToggleDarkMode: () => void;
+  onOpenMobileNav: () => void;
 }
 
 export function TopHeader({
@@ -34,6 +36,7 @@ export function TopHeader({
   onOpenAboutModal,
   isDarkMode,
   onToggleDarkMode,
+  onOpenMobileNav,
 }: TopHeaderProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [clockLabel, setClockLabel] = useState<string>("");
@@ -107,9 +110,19 @@ export function TopHeader({
         };
 
   return (
-    <header className="h-12 bg-[#FFFFFF] dark:bg-[#111827] border-b border-[#E2E8F0] dark:border-[#1E293B] px-5 flex items-center justify-between gap-5 shrink-0">
+    <header className="h-12 bg-[#FFFFFF] dark:bg-[#111827] border-b border-[#E2E8F0] dark:border-[#1E293B] px-3 sm:px-5 flex items-center justify-between gap-2 sm:gap-5 shrink-0">
+      {/* Mobile menu button */}
+      <button
+        type="button"
+        onClick={onOpenMobileNav}
+        aria-label="Open menu"
+        className="md:hidden h-8 w-8 -ml-1 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B] shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
+      >
+        <Menu className="h-4 w-4" />
+      </button>
+
       {/* Search Bar */}
-      <div className="relative flex-1 max-w-lg">
+      <div className="relative flex-1 min-w-0 max-w-lg">
         <Search className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
         <input
           ref={inputRef}
@@ -128,7 +141,7 @@ export function TopHeader({
           }}
           placeholder={placeholderByView[activeView]}
           aria-label="Search claims, patients, CPT codes, or payers (Cmd+K)"
-          className="w-full h-8 pl-8 pr-14 rounded-lg bg-[#F8FAFC] dark:bg-[#0B0F19] border border-[#E2E8F0] dark:border-[#1E293B] text-[12.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:bg-white dark:focus:bg-[#0B0F19] focus:border-[#0F766E] dark:focus:border-teal-500 focus:ring-2 focus:ring-[#0F766E]/15 transition-all"
+          className="w-full h-8 pl-8 pr-3 sm:pr-14 rounded-lg bg-[#F8FAFC] dark:bg-[#0B0F19] border border-[#E2E8F0] dark:border-[#1E293B] text-[12.5px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:bg-white dark:focus:bg-[#0B0F19] focus:border-[#0F766E] dark:focus:border-teal-500 focus:ring-2 focus:ring-[#0F766E]/15 transition-all"
         />
         {searchQuery ? (
           <button
@@ -150,7 +163,7 @@ export function TopHeader({
       </div>
 
       {/* Right Zone: Live Shift Status + Night Shift Toggle + About Concept + Context-Aware Primary Action */}
-      <div className="flex items-center gap-2.5 shrink-0">
+      <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <div className="hidden xl:flex items-center gap-2 text-[11.5px] text-slate-600 dark:text-slate-400 whitespace-nowrap mr-1">
           <span className="inline-flex items-center gap-1.5 font-medium text-slate-800 dark:text-slate-200">
             <span
@@ -194,17 +207,21 @@ export function TopHeader({
         <button
           type="button"
           onClick={onOpenAboutModal}
-          className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0B0F19] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 text-[12px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
+          aria-label="Platform Overview"
+          title="Platform Overview"
+          className="inline-flex items-center justify-center gap-1.5 h-8 w-8 lg:w-auto lg:px-2.5 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0B0F19] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 text-[12px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
         >
           <BookOpen className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
-          Platform Overview
+          <span className="hidden lg:inline">Platform Overview</span>
         </button>
 
         <button
           type="button"
           onClick={primaryAction.onClick}
           disabled={primaryAction.isSync && isSyncingEhr}
-          className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#0F766E] hover:bg-[#0D655E] active:bg-[#0B554F] disabled:opacity-70 text-white text-[12px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-1 dark:focus-visible:ring-offset-[#111827]"
+          aria-label={primaryAction.label}
+          title={primaryAction.label}
+          className="inline-flex items-center justify-center gap-1.5 h-8 w-8 sm:w-auto sm:px-3 rounded-lg bg-[#0F766E] hover:bg-[#0D655E] active:bg-[#0B554F] disabled:opacity-70 text-white text-[12px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-1 dark:focus-visible:ring-offset-[#111827]"
         >
           {primaryAction.isSync ? (
             <RefreshCw
@@ -213,7 +230,7 @@ export function TopHeader({
           ) : (
             <Plus className="h-3.5 w-3.5 stroke-[2.25]" />
           )}
-          {primaryAction.label}
+          <span className="hidden sm:inline">{primaryAction.label}</span>
         </button>
       </div>
     </header>

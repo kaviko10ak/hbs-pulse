@@ -5,6 +5,7 @@ import {
   ChevronRight,
   ClipboardCheck,
   Inbox,
+  X,
 } from "lucide-react";
 import { NavView } from "../types/rcm";
 
@@ -13,6 +14,9 @@ interface SidebarProps {
   onSelectView: (view: NavView) => void;
   collapsed: boolean;
   onToggleCollapse: () => void;
+  /** Below the md breakpoint the sidebar is an off-canvas menu. */
+  mobileOpen: boolean;
+  onCloseMobile: () => void;
   triageActionCount: number;
   priorAuthPendingCount: number;
   clinicCount: number;
@@ -21,12 +25,16 @@ interface SidebarProps {
 export function Sidebar({
   activeView,
   onSelectView,
-  collapsed,
+  collapsed: collapsedProp,
   onToggleCollapse,
+  mobileOpen,
+  onCloseMobile,
   triageActionCount,
   priorAuthPendingCount,
   clinicCount,
 }: SidebarProps) {
+  // The off-canvas mobile menu is always shown expanded.
+  const collapsed = collapsedProp && !mobileOpen;
   const navItems: {
     id: NavView;
     label: string;
@@ -60,9 +68,9 @@ export function Sidebar({
   return (
     <aside
       aria-label="Primary Navigation"
-      className={`flex flex-col bg-[#FFFFFF] dark:bg-[#111827] border-r border-[#E2E8F0] dark:border-[#1E293B] shrink-0 transition-[width] duration-200 ease-out select-none ${
-        collapsed ? "w-[68px]" : "w-[240px]"
-      }`}
+      className={`flex flex-col bg-[#FFFFFF] dark:bg-[#111827] border-r border-[#E2E8F0] dark:border-[#1E293B] shrink-0 select-none fixed inset-y-0 left-0 z-40 shadow-xl transition-[transform,width] duration-200 ease-out md:sticky md:top-0 md:h-screen md:z-auto md:shadow-none md:translate-x-0 ${
+        mobileOpen ? "translate-x-0" : "-translate-x-full"
+      } ${collapsed ? "w-[68px]" : "w-[240px]"}`}
     >
       {/* Brand Header */}
       <div className="h-12 flex items-center justify-between px-3.5 border-b border-[#E2E8F0] dark:border-[#1E293B]">
@@ -87,11 +95,22 @@ export function Sidebar({
           )}
         </button>
 
+        {mobileOpen && (
+          <button
+            type="button"
+            onClick={onCloseMobile}
+            className="md:hidden h-8 w-8 rounded-md flex items-center justify-center text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1E293B] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
+            aria-label="Close menu"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        )}
+
         {!collapsed && (
           <button
             type="button"
             onClick={onToggleCollapse}
-            className="h-7 w-7 rounded-md flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1E293B] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
+            className="hidden md:flex h-7 w-7 rounded-md items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1E293B] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
             aria-label="Collapse sidebar"
             title="Collapse sidebar"
           >

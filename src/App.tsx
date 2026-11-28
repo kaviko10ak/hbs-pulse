@@ -28,6 +28,7 @@ import {
 export default function App() {
   const [activeView, setActiveView] = useState<NavView>("triage");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [aboutModalOpen, setAboutModalOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
@@ -465,15 +466,27 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex bg-[#F8FAFC] dark:bg-[#0B0F19] text-[#0F172A] dark:text-slate-100 transition-colors duration-150">
-      {/* Collapsible Left Sidebar */}
+      {/* Backdrop for the off-canvas mobile menu */}
+      {mobileNavOpen && (
+        <div
+          className="fixed inset-0 z-30 bg-slate-950/40 md:hidden"
+          onClick={() => setMobileNavOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Collapsible Left Sidebar (off-canvas below md) */}
       <Sidebar
         activeView={activeView}
         onSelectView={(v) => {
           setActiveView(v);
           setSelectedClaimId(null);
+          setMobileNavOpen(false);
         }}
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
+        mobileOpen={mobileNavOpen}
+        onCloseMobile={() => setMobileNavOpen(false)}
         triageActionCount={triageActionCount}
         priorAuthPendingCount={priorAuthPendingCount}
         clinicCount={CLINIC_ACCOUNTS.length}
@@ -492,9 +505,10 @@ export default function App() {
           onOpenAboutModal={() => setAboutModalOpen(true)}
           isDarkMode={isDarkMode}
           onToggleDarkMode={() => setIsDarkMode((d) => !d)}
+          onOpenMobileNav={() => setMobileNavOpen(true)}
         />
 
-        <main className="flex-1 px-5 py-3.5 max-w-[1440px] w-full mx-auto">
+        <main className="flex-1 px-3 sm:px-5 py-3.5 max-w-[1440px] w-full mx-auto min-w-0">
           {activeView === "triage" && (
             <TriageQueueView
               claims={claims}
